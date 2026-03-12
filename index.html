@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הסיפורים של אמיליה ודילן</title>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Varela Round', sans-serif; background-color: #fdfbf7; color: #4a4a4a; margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; }
+        h1 { font-size: 2.5rem; color: #ff6b6b; margin: 20px 0; }
+        
+        #home-view { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .story-card { width: 200px; background: white; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer; overflow: hidden; text-align: center; transition: 0.3s; }
+        .story-card:hover { transform: scale(1.05); }
+        .story-card img { width: 100%; height: 150px; object-fit: cover; }
+        .story-card h2 { font-size: 1.1rem; padding: 10px; margin: 0; }
+
+        #story-view { display: none; width: 95%; max-width: 1200px; padding: 20px; flex-direction: column; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; background: white; padding: 10px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .btn { border: none; font-size: 1.4rem; cursor: pointer; width: 55px; height: 55px; border-radius: 50%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; }
+        .btn-speak.active { background-color: #ff7675; color: white; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 118, 117, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(255, 118, 117, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 118, 117, 0); } }
+
+        .story-content { background: white; border-radius: 30px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); display: flex; flex-direction: column; min-height: 550px; justify-content: center; }
+        .story-layout { display: flex; align-items: center; gap: 40px; flex: 1; }
+        .story-text { flex: 1.2; font-size: 2rem; line-height: 1.6; text-align: right; white-space: pre-wrap; }
+        .story-image { flex: 1; max-width: 550px; border-radius: 20px; max-height: 65vh; object-fit: contain; }
+
+        .navigation { display: flex; gap: 30px; margin-top: 30px; justify-content: center; }
+        .nav-btn { padding: 18px 50px; font-size: 1.6rem; border: none; border-radius: 60px; background: #55efc4; cursor: pointer; font-weight: bold; }
+        .nav-btn:disabled { background: #dfe6e9; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">✨ הסיפורים של אמיליה ודילן ✨</h1>
+
+    <div id="home-view">
+        <div class="story-card" onclick="startStory(0)">
+            <img src="slide1.png" onerror="this.src='slide1.jpg'">
+            <h2>המסע בג'ונגל</h2>
+        </div>
+        <div class="story-card" onclick="startStory(1)">
+            <img src="21.png" onerror="this.src='21.jpg'">
+            <h2>מלחמת ממתקי הגומי</h2>
+        </div>
+        <div class="story-card" onclick="startStory(2)">
+            <img src="31.png" onerror="this.src='31.jpg'">
+            <h2>מטיילים בין העונות</h2>
+        </div>
+        <div class="story-card" onclick="startStory(3)">
+            <img src="41.png" onerror="this.src='41.jpg'">
+            <h2>פורים בג'ונגל</h2>
+        </div>
+    </div>
+
+    <main id="story-view">
+        <div class="toolbar">
+            <button class="btn" onclick="goHome()"><i class="fas fa-home"></i></button>
+            <button id="speak-btn" class="btn btn-speak" onclick="toggleSpeech()"><i class="fas fa-volume-up"></i></button>
+            <h2 id="page-indicator" style="margin:0; font-size: 1.2rem; color: #7f8c8d;"></h2>
+            <button class="btn" onclick="toggleFullScreen()"><i class="fas fa-expand"></i></button>
+        </div>
+
+        <div class="story-content">
+            <div class="story-layout">
+                <div id="story-text" class="story-text"></div>
+                <img id="story-image" class="story-image" src="" alt="תמונה">
+            </div>
+            <div class="navigation">
+                <button id="prev-btn" class="nav-btn" onclick="prevPage()">הקודם</button>
+                <button id="next-btn" class="nav-btn" onclick="nextPage()">הבא</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const stories = [
+            {
+                title: "המסע בג'ונגל",
+                pages: [
+                    { img: "slide1", text: "אמיליה ודילן במסע הקסום בג’ונגל" },
+                    { img: "slide2", text: "בלילה אחד, כשהירח היה עגול ומבריק, החליטו אמיליה ודילן האמיצים לצאת לטיול מיוחד בג’ונגל הגדול שמעבר להר. הם ארזו תרמיל קטן – עם מים, פנס, ורשימה של כל הדברים שהם רוצים לראות במסע." },
+                    { img: "slide3", text: "העצים התמתחו גבוה גבוה והעלים רשרשו כאילו לוחשים 'ברוכים הבאים'...\nפתאום – רשרוש קטן בין השיחים! משם יצא קופי קטן שובב, שקרא: 'שלום! אני ריקו, אפשר להצטרף אליכם?' אמיליה חייכה: 'ברור! אנחנו יוצאים למסע גדול'." },
+                    { img: "slide4", text: "הם המשיכו ללכת.. וריח מתוק באוויר משך אותם אל עץ ענק מלא בננות. ריקו הקופיף טיפס במהירות וזרק להם בננות טריות. דילן צחק: 'איזה כיף! פיקניק בג’ונגל!'" },
+                    { img: "slide5", text: "אחרי שאכלו, הם שמעו צעדים כבדים... מאחורי העצים יצאה פילונת מתוקה בשם לולי. 'אל תפחדו, אני רק מחפשת חברים'. כמובן שאמיליה ודילן קיבלו אותה מיד." },
+                    { img: "slide6", text: "כשהם נכנסו אל תוך הג’ונגל גילו נהר רחב ומסקרן... לולי הפילונת נכנסה למים ואמרה: 'עלו עליי! אני אשיט אתכם לצד השני!' אמיליה ודילן טיפסו על גבה, וריקו הקופיף קפץ והתיישב על החדק שלה." },
+                    { img: "slide7", text: "כשהשמש התחילה לשקוע, הצבעים בג’ונגל נהיו זהובים וקסומים. הם מצאו מקום נוח לשבת, והחברים החדשים הקיפו אותם בחיבוק גדול. אמיליה אמרה: 'זה היה המסע הכי טוב בעולם'." }
+                ]
+            },
+            {
+                title: "מלחמת ממתקי הגומי",
+                pages: [
+                    { img: "21", text: "אמיליה ודילן במלחמת ממתקי הגומי" },
+                    { img: "22", text: "בבית עם הריח הכי טוב בעולם, גרו שני אחים שלא משעמם איתם אפילו לשנייה. אמיליה מלכת ההצגות והרעיונות. דילן אלוף הקפיצות והשטויות." },
+                    { img: "23", text: "באותו יום חזרו מהגן עם אמא, ועל השולחן חיכתה הפתעה: שקית צבעונית שקופה מלאה… ממתקי גומי! לבבות, דובים, נחשים צבעוניים אמא חילקה חצי לאמיליה וחצי לדילן. “כל אחד שומר על שלו”." },
+                    { img: "24", text: "אמיליה הניחה את הקערית שלה על השולחן ורצה להביא מים ודילן… רק הסתכל. רק רחרח. בדק ואז אמר לעצמו בלחש: “זה רק אחד קטן. אחד פצפון\". אבל דובי הגומי הקטן היה טעים ומיד אחריו גם הלב האדום. ואז עוד אחד… רק בשביל לטעום אם הצבעים בטעם שונה.." },
+                    { img: "25", text: "כשאמיליה חזרה – הקערית נראתה… חשודה. \"דילן לקחת לי מהממתקים\"? דילן ענה בפה קצת דביק \"לא\".. “אולי קצת”. אמיליה הסתכלה בקערית. “זה לא הוגן! אלה היו הממתקים שלי\"!!" },
+                    { img: "26", text: "אמיליה חטפה את הקערית שלה. דילן חטף את שלו. ושניהם הלכו לכיוונים הפוכים. ובבית.. שקט של אחים שממש כועסים." },
+                    { img: "27", text: "אחרי כמה דקות, דילן ישב על הכורסא עם הקערית שלו. אבל... הוא הסתכל על הממתקים שלו, ואז על הדלת של אמיליה. הוא הבין שלאכול לבד זה לא כל כך כיף. דילן דפק בשקט על הדלת של אמיליה. “סליחה אמיליה.. את רוצה לחלוק איתי את הממתקים שלי?” אמיליה פתחה את הדלת וחייכה חיוך גדול." },
+                    { img: "28", text: "הם ישבו יחד, אכלו את ממתקי הגומי והבינו שהכי מתוק זה להיות יחד." }
+                ]
+            },
+            {
+                title: "מטיילים בין העונות",
+                pages: [
+                    { img: "31", text: "אמיליה ודילן מטיילים בין עונות השנה 🌈\nאמיליה ודילן צועדים בשמחה, מגלים יחד עונה אחר עונה. עם תיק, מטרייה וכדור, בכל מזג אוויר – הלב תמיד ברור." },
+                    { img: "32", text: "בוקר ראשון של חודש ספטמבר! אמיליה ודילן צועדים נרגשים לבית הספר ולגן. על האדמה כבר התחילו לנשור עלי שלכת בצבעים זהב וכתום.\nפתאום דילן מצביע לשמיים ואומר בהתרגשות: ״אמיליה! תראי! ציפור עם רגליים ארוכות!״ ״זה נחליאלי!״ מחייכת אמיליה.\n״אנחנו בסתיו! העלים נושרים, הרוח קרירה, ואנחנו חוגגים את חגי תשרי.״" },
+                    { img: "33", text: "יום אחד יצאו אמיליה ודילן לטייל בגינה אחרי הגשם הראשון. הדשא היה רטוב, ועל השביל זחלו המון שבלולים.\nבדיוק אז נשמע רעם גדול והשמיים הבהבו בברק. דילן פתח את המטרייה ושאל: ״באיזה עונה אנחנו?״\nאמיליה אמרה: ״אנחנו בחורף! יורד גשם, לובשים מעילים ובחנוכה מדליקים נרות ואוכלים סופגניות!״" },
+                    { img: "34", text: "אחרי הימים הקרים יצאו אמיליה ודילן לטייל בשדה הגדול. השמש הייתה נעימה, ובכל מקום פרחו פרחים צבעוניים. פרפרים רקדו באוויר, והשקדיות פרחו בלבן.\n״עכשיו אביב!״ קראה אמיליה בשמחה. ״הכל פורח, חג הפסח מגיע, וכולם חוגגים מסביב לשולחן החג.״" },
+                    { img: "35", text: "הימים הפכו חמים מאוד. אמיליה ודילן לבשו בגדי ים, לקחו כדור ומגבת ורצו לחוף הים.\nדילן בנה ארמון מחול ואכל גלידה קרה ומתוקה. ״הגענו לקיץ!״ צחקה אמיליה. ״השמש מאירה, יש חופש גדול, ואפשר לשחות במים הקרירים.״" },
+                    { img: "36", text: "אמיליה ודילן סיימו את הטיול שלהם וחזרו הביתה עייפים אך מרוצים.\n״איזה כיף לטייל בין העונות!״ אמר דילן. ״כל עונה מביאה איתה משהו חדש וקסום.״\nאמיליה חיבקה אותו ואמרה: ״נכון, והכי חשוב שאנחנו מגלים את הכל יחד!״" }
+                ]
+            },
+            {
+                title: "פורים בג'ונגל",
+                pages: [
+                    { img: "41", text: "הרפתקה פורימית בג’ונגל הצבעוני 🌴" },
+                    { img: "42", text: "בבוקר פורים שמח במיוחד,השמש חייכה באור מנצנץ,אמיליה צחקה, דילן קפץ,\nוהלב שלהם דפק בקצב מואץ.\nאמיליה התחפשה לג'וי מהקול בראש,\nעם חיוך ענק ואנרגיה קופצת,\nודילן התחפש לבליפי, סקרן, מוכן לכל אתגר, לכל שלב.\n\nדילן הכריז .“בואי נצא לג’ונגל!” \nלקחו תיק קטן וכובע מצחייה, ויצאו להרפתקה מלאת דמיון ושמחה." },
+                    { img: "43", text: "פתאום בין העצים הגבוהים 🌿🌿,\nראו דמות נלחמת בענפים דקיקים. “זה פיטר פן!” לחשה אמיליה בשקט, והם התחבאו בשיחים כמעט בלי מבט.\nאך כשיצאו בזהירות לראות מקרוב, \nגילו שזה יובלי האהוב! \nצחקו שלושתם בקול מתגלגל, והמשיכו בשביל המתפתל." },
+                    { img: "44", text: "לא עברו שתי דקות בדיוק..\nוקפץ מולם ספיידרמן בחיוך מתוק \nהם הסתתרו בין העצים והציצו\n“וואו!!” קרא דילן בהתרגשות,\nזה עומריקי!!\nעכשיו הם ארבעה בג’ונגל: אמיליה, דילן, עומרי ויובל - עם צחוק מתגלגל ומצב רוח מרומם." },
+                    { img: "45", text: "פתאום ראו סירה קטנה על האגם בואו נחתור יחד!” אמרו כולם.\nחתרו ושרו בקול גדול, \"חג פורים, חג פורים, חג גדול לילדים...\" \nלפתע ראו סירה נוספת, גדולה, מתנדנדת, קצת מסתורית. עליה עמדו שני שודדי ים, עם מבט רציני, הם הביטו בשקט כמה דקות, ואז לפתע אמיליה קראה בהתרגשות זה עתיי ועמית - הפיראטים, שניהם הצטרפו בשמחה להרפתקה המופלאה." },
+                    { img: "46", text: "כשיצאו כולם מהמים ליבשה,הבטן קרקרה דילן הציע עם עיניים נוצצות \"בואו נחפש משהו טעים\"\nואז כולם יחד יצאו לחיפושים בגונגל..\nאמיליה מצאה קקאו מתוק, דילן בננות \nיובל מצא תפוחים מבריקים,\nעומרי אגסים עסיסיים. עתי מצא תפוזים ריחניים, ועמית אגוזים מעולים.\nאספו הכל לסל גדול, וערכו פיקניק מהסרטים – עם חיוך עגול!" },
+                    { img: "47", text: "כשהשמש התחילה לשקוע בג'ונגל הרחוק,\nהם הגיעו לקרחת יער מלאה בצחוק.\nשם חיכו להם משלוחי מנות צבעוניים,\nמלאים בממתקים הכי טעימים.\nהם ישבו יחד - חבורה של חברים,\nמבינים שפורים הוא החג של הקשרים.\nכי הכי כיף זה להתחפש ולשמוח,\nעם חברים טובים - זה נותן כוח." }
+                ]
+            }
+        ];
+
+        let currentStoryIdx = 0;
+        let currentPage = 0;
+        let isSpeaking = false;
+        let synth = window.speechSynthesis;
+
+        function loadImg(el, name) {
+            const exts = ['.png', '.jpg', '.jpeg', '.PNG', '.JPG'];
+            let i = 0; el.onerror = () => { if(i < exts.length) el.src = name + exts[i++]; };
+            el.src = name + exts[0];
+        }
+
+        function startStory(idx) {
+            currentStoryIdx = idx;
+            currentPage = 0;
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('main-title').style.display = 'none';
+            document.getElementById('story-view').style.display = 'flex';
+            renderPage();
+        }
+
+        function renderPage() {
+            const story = stories[currentStoryIdx];
+            const p = story.pages[currentPage];
+            document.getElementById('story-text').innerText = p.text;
+            loadImg(document.getElementById('story-image'), p.img);
+            
+            document.getElementById('prev-btn').disabled = (currentPage === 0);
+            document.getElementById('next-btn').innerText = (currentPage === story.pages.length - 1) ? "סיום" : "הבא";
+            document.getElementById('page-indicator').innerText = `עמוד ${currentPage + 1}`;
+            
+            if (isSpeaking) {
+                setTimeout(readText, 600);
+            }
+        }
+
+        function nextPage() {
+            const story = stories[currentStoryIdx];
+            if (currentPage < story.pages.length - 1) {
+                currentPage++;
+                renderPage();
+            } else {
+                goHome();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                renderPage();
+            }
+        }
+
+        function goHome() {
+            stopSpeech();
+            document.getElementById('story-view').style.display = 'none';
+            document.getElementById('home-view').style.display = 'flex';
+            document.getElementById('main-title').style.display = 'block';
+        }
+
+        function toggleSpeech() {
+            if (isSpeaking) {
+                stopSpeech();
+            } else {
+                isSpeaking = true;
+                document.getElementById('speak-btn').classList.add('active');
+                readText();
+            }
+        }
+
+        function readText() {
+            if (!isSpeaking) return;
+            synth.cancel();
+            const text = document.getElementById('story-text').innerText;
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'he-IL';
+            u.pitch = 1.1;
+            u.rate = 0.85;
+            u.onend = () => {
+                const story = stories[currentStoryIdx];
+                if (isSpeaking && currentPage < story.pages.length - 1) {
+                    setTimeout(nextPage, 1000);
+                } else {
+                    stopSpeech();
+                }
+            };
+            synth.speak(u);
+        }
+
+        function stopSpeech() {
+            isSpeaking = false;
+            synth.cancel();
+            document.getElementById('speak-btn').classList.remove('active');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>
